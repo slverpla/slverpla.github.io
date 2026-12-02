@@ -1,33 +1,24 @@
-import Link from 'next/link';
+import { useCallback, useState } from 'react';
 
-import { Section } from '../layout/Section';
-import { NavbarTwoColumns } from '../navigation/NavbarTwoColumns';
 import type { Language } from '../utils/translations';
-import { translations } from '../utils/translations';
-import { Logo } from './Logo';
+import type { GateReason } from './home/homeTypes';
+import { SignInGate } from './home/SignInGate';
+import { SiteHeader } from './home/SiteHeader';
 
 interface HeaderProps {
   language?: Language;
 }
 
-const Header: React.FC<HeaderProps> = ({ language = 'en' }) => {
-  const t = translations[language];
+/** The home page's header without the search, for every other page. */
+const Header = ({ language = 'en' }: HeaderProps) => {
+  const [gate, setGate] = useState<GateReason | null>(null);
+  const closeGate = useCallback(() => setGate(null), []);
 
   return (
-    <Section yPadding="py-6">
-      <NavbarTwoColumns logo={<Logo responsive />} language={language}>
-        <ul className="flex items-center space-x-8 pr-0 md:pr-8">
-          <li>
-            <Link href={language === 'en' ? '/' : '/nl'}>{t.nav.home}</Link>
-          </li>
-          <li className="hidden md:block">
-            <Link href={`${language === 'en' ? '' : '/nl'}/get-plantative/`}>
-              {t.nav.getApp}
-            </Link>
-          </li>
-        </ul>
-      </NavbarTwoColumns>
-    </Section>
+    <>
+      <SiteHeader language={language} onGate={setGate} />
+      <SignInGate reason={gate} language={language} onClose={closeGate} />
+    </>
   );
 };
 

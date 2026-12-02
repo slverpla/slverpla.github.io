@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 import { Meta } from '@/layout/Meta';
 import { Footer } from '@/templates/Footer';
-import { GetAppHeader } from '@/templates/GetAppHeader';
 import { DownloadSection } from '@/templates/GetAppSection';
+import { Header } from '@/templates/Header';
 import { AppConfig } from '@/utils/AppConfig';
 import { translations } from '@/utils/translations';
 
@@ -50,7 +50,7 @@ const GetTheApp = () => {
         canonical="https://plantative.com/get-plantative/"
       />
 
-      <GetAppHeader />
+      <Header />
       <DownloadSection />
       <Footer />
     </div>

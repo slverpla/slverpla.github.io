@@ -91,4 +91,14 @@ const Logo = (props: ILogoProps) => {
   );
 };
 
-export { Logo, LogoWithText };
+const LogoMark = ({ className = 'h-10 w-auto' }: { className?: string }) => (
+  <img
+    src="/assets/images/logo-mark.png"
+    alt={AppConfig.site_name}
+    width="248"
+    height="256"
+    className={className}
+  />
+);
+
+export { Logo, LogoMark, LogoWithText };

@@ -1,111 +1,75 @@
 import Link from 'next/link';
 
-import { Background } from '../background/Background';
-import { CenteredFooter } from '../footer/CenteredFooter';
-import { Section } from '../layout/Section';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { AppConfig } from '../utils/AppConfig';
 import type { Language } from '../utils/translations';
 import { translations } from '../utils/translations';
-import { Logo } from './Logo';
-import { ScrollFadeInSection } from './ScrollFadeIn';
+import { LogoMark } from './Logo';
 
 interface FooterProps {
   language?: Language;
 }
 
-const Footer: React.FC<FooterProps> = ({ language = 'en' }) => {
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden>
+    <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
+  </svg>
+);
+
+const Footer = ({ language = 'en' }: FooterProps) => {
   const t = translations[language];
+  const prefix = language === 'en' ? '' : '/nl';
+  const homeHref = language === 'en' ? '/' : '/nl/';
+  const links = [
+    { href: homeHref, label: t.footer.home },
+    { href: `${prefix}/features/`, label: t.footer.features },
+    { href: `${prefix}/get-plantative/`, label: t.footer.getApp },
+    { href: `${prefix}/about/`, label: t.footer.about },
+    { href: `${prefix}/terms/`, label: t.footer.terms },
+    { href: `${prefix}/privacy-policy/`, label: t.footer.privacyPolicy },
+  ];
 
   return (
-    <Background color="bg-gray-100">
-      <ScrollFadeInSection>
-        <Section>
-          <CenteredFooter
-            logo={<Logo xxl />}
-            iconList={
-              <>
-                <Link href="/" aria-label="Facebook">
-                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23.998 12c0-6.628-5.372-12-11.999-12C5.372 0 0 5.372 0 12c0 5.988 4.388 10.952 10.124 11.852v-8.384H7.078v-3.469h3.046V9.356c0-3.008 1.792-4.669 4.532-4.669 1.313 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.469h-2.796v8.384c5.736-.9 10.124-5.864 10.124-11.853z" />
-                  </svg>
-                </Link>
-
-                <Link href="/" aria-label="Twitter">
-                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23.954 4.569a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.691 8.094 4.066 6.13 1.64 3.161a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.061a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.937 4.937 0 004.604 3.417 9.868 9.868 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63a9.936 9.936 0 002.46-2.548l-.047-.02z" />
-                  </svg>
-                </Link>
-
-                <Link href="/" aria-label="YouTube">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" />
-                  </svg>
-                </Link>
-
-                <Link href="/" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
-                </Link>
-
-                <Link href={AppConfig.instagramUrl} aria-label="Instagram">
-                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M11.585 5.267c1.834 0 3.558.811 4.824 2.08v.004c0-.609.41-1.068.979-1.068h.145c.891 0 1.073.842 1.073 1.109l.005 9.475c-.063.621.64.941 1.029.543 1.521-1.564 3.342-8.038-.946-11.79-3.996-3.497-9.357-2.921-12.209-.955-3.031 2.091-4.971 6.718-3.086 11.064 2.054 4.74 7.931 6.152 11.424 4.744 1.769-.715 2.586 1.676.749 2.457-2.776 1.184-10.502 1.064-14.11-5.188C-.977 13.521-.847 6.093 5.62 2.245 10.567-.698 17.09.117 21.022 4.224c4.111 4.294 3.872 12.334-.139 15.461-1.816 1.42-4.516.037-4.498-2.031l-.019-.678c-1.265 1.256-2.948 1.988-4.782 1.988-3.625 0-6.813-3.189-6.813-6.812 0-3.659 3.189-6.885 6.814-6.885zm4.561 6.623c-.137-2.653-2.106-4.249-4.484-4.249h-.09c-2.745 0-4.268 2.159-4.268 4.61 0 2.747 1.842 4.481 4.256 4.481 2.693 0 4.464-1.973 4.592-4.306l-.006-.536z" />
-                  </svg>
-                </Link>
-
-                <Link href="/" aria-label="RSS">
-                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415a3.3 3.3 0 013.293 3.295A3.303 3.303 0 013.283 24C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z" />
-                  </svg>
-                </Link>
-              </>
-            }
-          >
-            <li>
-              <Link
-                href={language === 'en' ? '/' : '/nl/'}
-                className="text-sm sm:text-base md:text-xl"
-              >
-                {t.footer.home}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`${language === 'en' ? '' : '/nl'}/get-plantative/`}
-                className="text-sm sm:text-base md:text-xl"
-              >
-                {t.footer.getApp}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`${language === 'en' ? '' : '/nl'}/about/`}
-                className="text-sm sm:text-base md:text-xl"
-              >
-                {t.footer.about}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`${language === 'en' ? '' : '/nl'}/terms/`}
-                className="text-sm sm:text-base md:text-xl"
-              >
-                {t.footer.terms}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={`${language === 'en' ? '' : '/nl'}/privacy-policy/`}
-                className="text-sm sm:text-base md:text-xl"
-              >
-                {t.footer.privacyPolicy}
-              </Link>
-            </li>
-          </CenteredFooter>
-        </Section>
-      </ScrollFadeInSection>
-    </Background>
+    <footer className="border-t border-app-border bg-app-light pb-[env(safe-area-inset-bottom)] font-app text-app-dark sm:pb-0">
+      <div className="mx-auto max-w-[2520px] px-6 py-10 lg:px-10 xl:px-20">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <Link href={homeHref} className="flex items-center">
+            <LogoMark className="h-11 w-auto" />
+          </Link>
+          <nav>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="underline-offset-2 hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="mt-8 flex flex-col gap-3 border-t border-app-border pt-6 text-sm text-app-grey sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {AppConfig.title}
+          </p>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher className="-mx-2" />
+            <a
+              href={AppConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="hover:text-app-dark"
+            >
+              <InstagramIcon />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 };
 

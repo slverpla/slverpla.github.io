@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 import { Meta } from '@/layout/Meta';
 import { Footer } from '@/templates/Footer';
-import { GetAppHeader } from '@/templates/GetAppHeader';
 import { DownloadSection } from '@/templates/GetAppSection';
+import { Header } from '@/templates/Header';
 import { AppConfig } from '@/utils/AppConfig';
 import { translations } from '@/utils/translations';
 
@@ -49,7 +49,7 @@ const GetTheAppNL = () => {
         description={t.seo.getApp.description}
         canonical="https://plantative.com/nl/get-plantative/"
       />
-      <GetAppHeader language="nl" />
+      <Header language="nl" />
       <DownloadSection language="nl" />
       <Footer language="nl" />
     </div>

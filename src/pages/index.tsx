@@ -1,16 +1,15 @@
 import { AnimatePresence } from 'framer-motion';
+import type { GetStaticProps } from 'next';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 
 import Toast from '@/components/Toast';
+import { HomePage } from '@/templates/home/HomePage';
+import type { HomeSnapshot } from '@/utils/publicApi';
+import { fetchHomeSnapshot } from '@/utils/publicApi';
 import { translations } from '@/utils/translations';
 
-import { Meta } from '../layout/Meta';
-import { Footer } from '../templates/Footer';
-import { HomeHeader } from '../templates/HomeHeader';
-import { VerticalFeatures } from '../templates/VerticalFeatures';
-
-const Index = () => {
+const Index = ({ snapshot }: { snapshot: HomeSnapshot }) => {
   const [showToast, setShowToast] = useState(false);
   const t = translations.en;
   const router = useRouter();
@@ -23,12 +22,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="text-gray-600 antialiased">
-      <Meta
-        title={t.seo.home.title}
-        description={t.seo.home.description}
-        canonical="https://plantative.com/"
-      />
+    <>
       <AnimatePresence>
         {showToast && (
           <Toast
@@ -40,11 +34,13 @@ const Index = () => {
           />
         )}
       </AnimatePresence>
-      <HomeHeader />
-      <VerticalFeatures />
-      <Footer />
-    </div>
+      <HomePage language="en" snapshot={snapshot} />
+    </>
   );
 };
+
+export const getStaticProps: GetStaticProps = async () => ({
+  props: { snapshot: await fetchHomeSnapshot() },
+});
 
 export default Index;

@@ -1,0 +1,25 @@
+# Plantative
+
+> Plantative is a marketplace and care app where people in Belgium, the Netherlands and the rest of Europe swap, sell and buy plants, cuttings, seeds, garden produce and tools from each other.
+
+The front page (https://plantative.com/, Dutch: https://plantative.com/nl/) lists real, current listings in its HTML, with schema.org `ItemList` / `Product` / `Offer` JSON-LD.
+
+## Public JSON API
+
+Anonymous, read-only, cached for about a minute and rate limited per IP. Prices are in EUR; `price: null` means the seller only trades. Locations are city-level only, distances are bucketed (10/25/50/100 km).
+
+- [Front page sections](https://api.plantative.com/v1/public/home): nearby (with `?near=lat,lng`), just listed, most loved, cuttings, produce, plus counts per category.
+- [Browse listings](https://api.plantative.com/v1/public/listings): `category` = plants | cuttings | seeds | produce | tools, `sort` = newest | popular | nearby, `near` = `lat,lng`, `page` = 1–10 (24 per page).
+- [One listing](https://api.plantative.com/v1/public/listings/{id}): the same fields for one listing; 404 once it is sold, swapped or removed.
+
+Each listing has: `id`, `title`, `subtitle`, `type` (plant | seed | produce | tool | other), `price`, `currency`, `city`, `canBeShipped`, `likes`, `image` (`medium` 500 px, `large` 1000 px wide), `withinKm` and `url`.
+
+## Using a listing
+
+Each listing has a `url` (https://plantative.com/product/{id}) that shows it on the website and opens it in the Plantative app. Contacting a seller, liking, adding a listing and plant care need a Plantative account.
+
+## More
+
+- [Get the app](https://plantative.com/get-plantative/)
+- [About Plantative](https://plantative.com/about/)
+- [Terms](https://plantative.com/terms/)

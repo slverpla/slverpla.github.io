@@ -23,8 +23,29 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Poppins', 'sans-serif'],
+        // The app renders in the platform font (SF Pro on iOS, Roboto on Android).
+        app: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Text"',
+          '"Segoe UI"',
+          'Roboto',
+          '"Helvetica Neue"',
+          'Arial',
+          'sans-serif',
+        ],
       },
       colors: {
+        // TColors from the app (lib/config/theme/colors.dart).
+        app: {
+          dark: '#272727',
+          darker: '#4F4F4F',
+          grey: '#939393',
+          light: '#F6F6F6',
+          border: '#E6E6E6',
+          warm: '#F3E8E0',
+          sand: '#C7B3A0',
+        },
         primary: {
           100: '#E6F6FE',
           200: '#C0EAFC',

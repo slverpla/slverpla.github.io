@@ -13,3 +13,35 @@
   
   width: 100vw;
 }
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keep the footer at the bottom of the window on short pages (e.g. Get the app):
+   every page is one wrapper div with the footer last. */
+#__next {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+#__next > div {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+/* In a flex column, children centred with mx-auto would shrink to their content
+   (horizontal scrollers then blow up the cards), so keep them full width like blocks. */
+#__next > div > * {
+  width: 100%;
+}
+
+#__next > div > footer {
+  margin-top: auto;
+}

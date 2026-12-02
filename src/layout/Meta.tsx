@@ -16,7 +16,7 @@ const Meta = (props: IMetaProps) => {
         <meta charSet="UTF-8" key="charset" />
         <meta
           name="viewport"
-          content="width=device-width,initial-scale=1"
+          content="width=device-width,initial-scale=1,viewport-fit=cover"
           key="viewport"
         />
         <meta
@@ -44,6 +44,12 @@ const Meta = (props: IMetaProps) => {
           key="icon16"
         />
         <link rel="icon" href={`/assets/favicon.ico`} key="favicon" />
+        {/* Listing photos come from Firebase Storage: open that connection early. */}
+        <link
+          rel="preconnect"
+          href="https://firebasestorage.googleapis.com"
+          key="preconnect-photos"
+        />
       </Head>
       <NextSeo
         title={props.title}

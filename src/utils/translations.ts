@@ -11,6 +11,12 @@ export const translations = {
         description:
           'Sebastiaan and Maarten, two brothers from Ghent, on why they built Plantative, what they promise and how they use AI.',
       },
+      features: {
+        title:
+          'Plantative features | Plant marketplace, care advice and reminders',
+        description:
+          'Search the plant marketplace, sell plants with a photo, ask Plantative Doctor for care advice and set watering reminders, all in one app.',
+      },
       getApp: {
         title: 'Download the Plantative app for iOS and Android',
         description:
@@ -136,6 +142,7 @@ export const translations = {
     footer: {
       home: 'Home',
       getApp: 'Get the App',
+      features: 'Features',
       newsletter: 'Newsletter',
       about: 'About',
       terms: 'Terms',
@@ -164,6 +171,122 @@ export const translations = {
       placeholder: 'What are you looking for?',
       ariaLabel: 'Search',
     },
+    home: {
+      heading: 'Swap and buy plants from people near you',
+      tabs: {
+        explore: 'Explore',
+        care: 'Care',
+        add: 'Add',
+        chats: 'Chats',
+        profile: 'Profile',
+      },
+      categories: {
+        all: 'All',
+        plants: 'Plants',
+        cuttings: 'Cuttings',
+        seeds: 'Seeds',
+        produce: 'Produce',
+        tools: 'Tools',
+      },
+      sections: {
+        nearby: 'Near you',
+        fresh: 'Just listed',
+        popular: 'Most loved',
+        cuttings: 'Cuttings',
+        produce: 'From the garden',
+      },
+      search: {
+        what: 'What',
+        whatPlaceholder: 'Search plants, cuttings…',
+        where: 'Where',
+        wherePlaceholder: 'Near me',
+        deal: 'Buy or trade',
+        dealPlaceholder: 'Anything',
+        placeholder: 'What are you looking for?',
+        button: 'Search',
+        camera: 'Search with a photo',
+        results: 'Results for',
+        noResults: 'No listings match that yet.',
+        clear: 'Clear search',
+      },
+      everywhere: 'Everywhere',
+      nearYou: 'Near you',
+      trade: 'Trade',
+      within: 'km',
+      ships: 'Ships',
+      save: 'Save',
+      previous: 'Previous',
+      next: 'Next',
+      seeAll: 'See all',
+      empty: 'Nothing here yet. Be the first to list one in the app.',
+      offline: 'Listings are taking a break. Showing the last saved snapshot.',
+      getApp: 'Get the app',
+      menu: 'Menu',
+      gate: {
+        title: 'Sign in to continue',
+        care: 'Care reminders and your plant collection live in your account.',
+        add: 'Sign in to list a plant for sale or to swap.',
+        chats: 'Sign in to chat with buyers and sellers.',
+        profile: 'Sign in to see your profile, favourites and offers.',
+        like: 'Sign in to save listings you love.',
+        camera: 'Photo search needs an account.',
+        wanted:
+          'Post a wanted ad in the app and we let you know when someone lists it.',
+        more: 'The app has every listing near you, new ones the moment they’re posted, and chat with the sellers.',
+        signIn: 'Sign in',
+        createAccount: 'Create account',
+        soon: 'Signing in on the web is coming soon. Until then, continue in the app.',
+        orApp: 'or continue in the app',
+        close: 'Close',
+      },
+      about: 'About Plantative',
+      flow: {
+        back: 'Back',
+        loadMore: 'Show more',
+        listings: 'listings',
+        loading: 'Loading…',
+        searchEmptyTitle: 'Nothing matches that yet',
+        searchEmptyHint:
+          'New plants are listed every day. Post a wanted ad in the app and we let you know when someone offers it.',
+        browseAll: 'Browse everything',
+        postWanted: 'Post a wanted ad',
+        filters: 'Filters',
+        deal: { any: 'Buy or swap', buy: 'For sale', trade: 'To swap' },
+        locating: 'Finding plants near you…',
+        locationDenied:
+          'We couldn’t get your location. Allow it in your browser to see plants near you.',
+        locationUnavailable:
+          'Your browser only shares your location on a secure (https) page.',
+        nearMe: 'Near me',
+        clearLocation: 'Show everywhere',
+      },
+      quickView: {
+        openInApp: 'Open in the app',
+        openHint:
+          'Make an offer, propose a swap or chat with the seller in the free Plantative app.',
+        scanTitle: 'Continue on your phone',
+        scanHint: 'Scan with your phone camera to get the free app.',
+        ships: 'Can be shipped',
+        tradeOnly: 'Open to swaps',
+        close: 'Close',
+      },
+      product: {
+        loading: 'Loading listing…',
+        goneTitle: 'This listing is no longer available',
+        goneBody:
+          'It may have been sold or swapped already. There are plenty more plants on Plantative.',
+        offline:
+          'We couldn’t load this listing right now. Please try again in a moment.',
+        browse: 'Browse listings',
+        back: 'All listings',
+      },
+      gateApp: {
+        getApp: 'Get the free app',
+        moreTitle: 'Want to see more?',
+        scan: 'Scan with your phone camera',
+        webSoon: 'Accounts on the website are coming soon.',
+      },
+    },
   },
   nl: {
     seo: {
@@ -176,6 +299,12 @@ export const translations = {
         title: 'Over Plantative | Ons verhaal',
         description:
           'Sebastiaan en Maarten, twee broers uit Gent, over waarom ze Plantative bouwden, wat ze beloven en hoe ze AI gebruiken.',
+      },
+      features: {
+        title:
+          'Plantative functies | Plantenmarkt, verzorgingsadvies en herinneringen',
+        description:
+          'Zoek in de plantenmarkt, verkoop planten met een foto, vraag Plantative Doctor om verzorgingsadvies en stel waterherinneringen in, allemaal in één app.',
       },
       getApp: {
         title: 'Download de Plantative-app voor iOS en Android',
@@ -303,6 +432,7 @@ export const translations = {
     footer: {
       home: 'Home',
       getApp: 'Download de App',
+      features: 'Functies',
       newsletter: 'Nieuwsbrief',
       about: 'Over ons',
       terms: 'Voorwaarden',
@@ -330,6 +460,124 @@ export const translations = {
       what: 'Wat?',
       placeholder: 'Waar ben je naar op zoek?',
       ariaLabel: 'Zoeken',
+    },
+    home: {
+      heading: 'Ruil en koop planten van mensen bij jou in de buurt',
+      tabs: {
+        explore: 'Ontdekken',
+        care: 'Verzorging',
+        add: 'Toevoegen',
+        chats: 'Chats',
+        profile: 'Profiel',
+      },
+      categories: {
+        all: 'Alles',
+        plants: 'Planten',
+        cuttings: 'Stekjes',
+        seeds: 'Zaden',
+        produce: 'Oogst',
+        tools: 'Gereedschap',
+      },
+      sections: {
+        nearby: 'In de buurt',
+        fresh: 'Net toegevoegd',
+        popular: 'Populair',
+        cuttings: 'Stekjes',
+        produce: 'Uit de moestuin',
+      },
+      search: {
+        what: 'Wat',
+        whatPlaceholder: 'Zoek planten, stekjes…',
+        where: 'Waar',
+        wherePlaceholder: 'In de buurt',
+        deal: 'Kopen of ruilen',
+        dealPlaceholder: 'Alles',
+        placeholder: 'Waar ben je naar op zoek?',
+        button: 'Zoeken',
+        camera: 'Zoeken met een foto',
+        results: 'Resultaten voor',
+        noResults: 'Hier is nog niets voor te vinden.',
+        clear: 'Zoekopdracht wissen',
+      },
+      everywhere: 'Overal',
+      nearYou: 'In de buurt',
+      trade: 'Ruilen',
+      within: 'km',
+      ships: 'Verzendt',
+      save: 'Bewaren',
+      previous: 'Vorige',
+      next: 'Volgende',
+      seeAll: 'Alles bekijken',
+      empty: 'Hier staat nog niets. Zet als eerste iets online in de app.',
+      offline:
+        'De advertenties nemen even pauze. Je ziet de laatst bewaarde versie.',
+      getApp: 'Download de app',
+      menu: 'Menu',
+      gate: {
+        title: 'Log in om verder te gaan',
+        care: 'Verzorgingsherinneringen en je plantencollectie horen bij je account.',
+        add: 'Log in om een plant te verkopen of te ruilen.',
+        chats: 'Log in om te chatten met kopers en verkopers.',
+        profile: 'Log in om je profiel, favorieten en biedingen te zien.',
+        like: 'Log in om advertenties te bewaren.',
+        camera: 'Zoeken met een foto vraagt een account.',
+        wanted:
+          'Plaats een zoekertje in de app en we laten je weten wanneer iemand het aanbiedt.',
+        more: 'In de app zie je alle advertenties in je buurt, nieuwe meteen zodra ze online staan, en chat je met de verkopers.',
+        signIn: 'Inloggen',
+        createAccount: 'Account maken',
+        soon: 'Inloggen op de website komt binnenkort. Ga tot dan verder in de app.',
+        orApp: 'of ga verder in de app',
+        close: 'Sluiten',
+      },
+      about: 'Over Plantative',
+      flow: {
+        back: 'Terug',
+        loadMore: 'Meer tonen',
+        listings: 'advertenties',
+        loading: 'Laden…',
+        searchEmptyTitle: 'Hier is nog niets voor te vinden',
+        searchEmptyHint:
+          'Er komen elke dag nieuwe planten bij. Plaats een zoekertje in de app en we laten je weten wanneer iemand het aanbiedt.',
+        browseAll: 'Alles bekijken',
+        postWanted: 'Plaats een zoekertje',
+        filters: 'Filters',
+        deal: { any: 'Kopen of ruilen', buy: 'Te koop', trade: 'Te ruil' },
+        locating: 'Planten in de buurt zoeken…',
+        locationDenied:
+          'We konden je locatie niet ophalen. Sta het toe in je browser om planten in de buurt te zien.',
+        locationUnavailable:
+          'Je browser deelt je locatie alleen op een beveiligde (https) pagina.',
+        nearMe: 'In de buurt',
+        clearLocation: 'Overal tonen',
+      },
+      quickView: {
+        openInApp: 'Openen in de app',
+        openHint:
+          'Doe een bod, stel een ruil voor of chat met de verkoper in de gratis Plantative-app.',
+        scanTitle: 'Verder op je telefoon',
+        scanHint:
+          'Scan met de camera van je telefoon om de gratis app te downloaden.',
+        ships: 'Kan verzonden worden',
+        tradeOnly: 'Staat open voor ruil',
+        close: 'Sluiten',
+      },
+      product: {
+        loading: 'Advertentie laden…',
+        goneTitle: 'Deze advertentie is niet meer beschikbaar',
+        goneBody:
+          'Misschien is ze al verkocht of geruild. Er staan nog veel meer planten op Plantative.',
+        offline:
+          'We konden deze advertentie nu niet laden. Probeer het zo meteen opnieuw.',
+        browse: 'Advertenties bekijken',
+        back: 'Alle advertenties',
+      },
+      gateApp: {
+        getApp: 'Download de gratis app',
+        moreTitle: 'Nog meer zien?',
+        scan: 'Scan met de camera van je telefoon',
+        webSoon: 'Accounts op de website komen binnenkort.',
+      },
     },
   },
 };

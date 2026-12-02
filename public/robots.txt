@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://plantative.com/sitemap.xml
+# For AI agents: https://plantative.com/llms.txt

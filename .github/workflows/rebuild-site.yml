@@ -1,0 +1,30 @@
+# Rebuilds the site on Cloudflare Pages so the listings baked into the static
+# HTML (getStaticProps) stay fresh for search engines and AI agents. Visitors
+# already get live listings from the API in the browser.
+#
+# Every 6 hours = ~124 builds/month, well under the Pages free plan's 500.
+# Needs repo secret CF_PAGES_DEPLOY_HOOK: Cloudflare dashboard → Workers & Pages
+# → the site → Settings → Builds → Deploy hooks (branch: the production branch).
+name: Rebuild site
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # 00:17, 06:17, 12:17, 18:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Secret CF_PAGES_DEPLOY_HOOK is not set"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
