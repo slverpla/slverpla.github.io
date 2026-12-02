@@ -48,6 +48,37 @@ const ListingImage = ({
   );
 };
 
+const warmed = new Set<string>();
+/** Start fetching the quick view's large photo as soon as the pointer lands on a card. */
+const warmLargeImage = (listing: PublicListing) => {
+  const url = listing.image?.large;
+  if (!url || warmed.has(url)) return;
+  warmed.add(url);
+  new Image().src = url;
+};
+
+/**
+ * Decode the photo the sheet opens with before showing it, so the sheet appears with
+ * the photo instead of a grey box for a frame or two. It's cached, so this is quick;
+ * the cap keeps a slow network from making the click feel stuck.
+ */
+const decodeBeforeOpen = (src: string | undefined, open: () => void) => {
+  if (!src) {
+    open();
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    open();
+  };
+  const img = new Image();
+  img.src = src;
+  img.decode().then(finish, finish);
+  setTimeout(finish, 250);
+};
+
 /** The app's explore card: tall photo, heart and distance on the photo, bold title, grey excerpt, green price. */
 export const ListingCard = ({
   listing,
@@ -63,6 +94,9 @@ export const ListingCard = ({
       <a
         href={listing.url}
         className="block focus:outline-none"
+        onPointerEnter={() => onOpen && warmLargeImage(listing)}
+        onPointerDown={() => onOpen && warmLargeImage(listing)}
+        onFocus={() => onOpen && warmLargeImage(listing)}
         onClick={(e) => {
           if (
             !onOpen ||
@@ -74,7 +108,7 @@ export const ListingCard = ({
           )
             return;
           e.preventDefault();
-          onOpen(listing);
+          decodeBeforeOpen(listing.image?.medium, () => onOpen(listing));
         }}
       >
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-app-light group-focus-visible:ring-2 group-focus-visible:ring-main-500">

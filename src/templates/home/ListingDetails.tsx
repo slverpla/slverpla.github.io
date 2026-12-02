@@ -1,5 +1,6 @@
 import { Leaf } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useCallback, useState } from 'react';
 
 import { AppConfig } from '@/utils/AppConfig';
 import type { PublicListing } from '@/utils/publicApi';
@@ -24,6 +25,51 @@ interface ListingDetailsProps {
 }
 
 /**
+ * Like the app: show the medium photo straight away (the card already loaded it, so it
+ * comes from the browser cache) and fade the large one in over it once it has arrived.
+ */
+const ProgressivePhoto = ({
+  image,
+  alt,
+}: {
+  image: NonNullable<PublicListing['image']>;
+  alt: string;
+}) => {
+  const [largeReady, setLargeReady] = useState(false);
+  const [largeFailed, setLargeFailed] = useState(false);
+  // A large photo that is already cached may finish before React attaches onLoad.
+  const largeRef = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth > 0) setLargeReady(true);
+  }, []);
+
+  return (
+    <>
+      <img
+        src={image.medium}
+        alt={largeReady ? '' : alt}
+        aria-hidden={largeReady || undefined}
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 size-full object-cover"
+      />
+      {!largeFailed && (
+        <img
+          ref={largeRef}
+          src={image.large}
+          alt={largeReady ? alt : ''}
+          decoding="async"
+          onLoad={() => setLargeReady(true)}
+          onError={() => setLargeFailed(true)}
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
+            largeReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
+    </>
+  );
+};
+
+/**
  * Photo and details of one listing, with the way into the app: the quick-view sheet
  * on the home page and the /product/ page both show this, side by side from `sm` up.
  * On a phone the button opens the app (or its store page); on a computer there is no
@@ -44,13 +90,10 @@ export const ListingDetails = ({
     <>
       <div className="relative aspect-[4/3] max-h-[45svh] w-full shrink-0 bg-app-light sm:aspect-auto sm:max-h-none sm:min-h-[420px] sm:w-1/2">
         {image ? (
-          <img
-            src={image.large}
-            srcSet={`${image.medium} 500w, ${image.large} 1000w`}
-            sizes="(min-width: 640px) 50vw, 100vw"
+          <ProgressivePhoto
+            key={listing.id}
+            image={image}
             alt={listing.title}
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-app-warm text-main-500/40">
